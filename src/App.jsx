@@ -1,176 +1,130 @@
-
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
+
 /* =========================================
-   MARGEN — CONTENIDO
+   CONTENIDO Y CONFIGURACIÓN
 ========================================= */
 
 const perfiles = [
-  {
-    numero: "01",
-    titulo: "Profesionales independientes",
-    descripcion:
-      "Inscripciones, facturación, monotributo y seguimiento de las obligaciones de tu actividad.",
-    etiqueta: "EJERCICIO PROFESIONAL",
-  },
-  {
-    numero: "02",
-    titulo: "Emprendedores y comercios",
-    descripcion:
-      "Organización administrativa, impuestos y asesoramiento para acompañar el crecimiento de tu negocio.",
-    etiqueta: "NEGOCIOS EN MOVIMIENTO",
-  },
-  {
-    numero: "03",
-    titulo: "Empresas y PyMEs",
-    descripcion:
-      "Contabilidad, liquidación de sueldos, impuestos y asistencia en la gestión de sociedades.",
-    etiqueta: "GESTIÓN EMPRESARIAL",
-  },
+  "Profesional independiente",
+  "Emprendedor o comercio",
+  "Empresa o PyME",
+  "Estoy por iniciar una actividad",
+  "Otra actividad",
 ];
 
 const servicios = [
   {
-    id: "impuestos",
-    numero: "01",
-    titulo: "Asesoramiento impositivo",
-    etiqueta: "GESTIÓN TRIBUTARIA",
-    descripcion:
-      "Identificamos las obligaciones fiscales de tu actividad y te acompañamos en su cumplimiento. Información clara para que sepas qué presentar, cuándo y por qué.",
-    puntos: [
-      "Monotributo y régimen general",
-      "IVA e Impuesto a las Ganancias",
-      "Ingresos Brutos",
-      "Declaraciones y vencimientos",
-    ],
-  },
-  {
-    id: "contabilidad",
-    numero: "02",
-    titulo: "Contabilidad para empresas",
-    etiqueta: "GESTIÓN CONTABLE",
-    descripcion:
-      "Organizamos y analizamos la información contable de tu empresa. Un trabajo orientado al cumplimiento y a contar con información útil para tomar decisiones.",
-    puntos: [
-      "Registraciones y conciliaciones",
-      "Estados contables",
-      "Asesoramiento societario",
-      "Informes para la gestión",
-    ],
-  },
-  {
-    id: "laboral",
-    numero: "03",
-    titulo: "Gestión laboral",
-    etiqueta: "ADMINISTRACIÓN DE PERSONAL",
-    descripcion:
-      "Acompañamos la administración laboral de tu negocio con procesos claros y seguimiento de las obligaciones vinculadas con tus empleados.",
-    puntos: [
-      "Liquidación de haberes",
-      "Altas y bajas de empleados",
-      "Cargas sociales",
-      "Documentación laboral",
-    ],
-  },
-  {
     id: "emprendedores",
-    numero: "04",
-    titulo: "Emprendedores y profesionales",
-    etiqueta: "PRIMEROS PASOS",
+    titulo: "Inicio de actividades",
+    necesidad: "Empezar a facturar",
     descripcion:
-      "Si estás comenzando una actividad, te ayudamos a comprender tus obligaciones y organizar tus primeros pasos administrativos y fiscales.",
+      "Orientación para comenzar tu actividad y comprender las obligaciones administrativas e impositivas que correspondan.",
     puntos: [
       "Inscripciones fiscales",
       "Orientación sobre regímenes",
       "Facturación electrónica",
-      "Organización inicial de la actividad",
+      "Organización inicial",
     ],
-  },
-];
-
-const necesidades = [
-  {
-    texto: "Voy a empezar a facturar",
-    servicio: "emprendedores",
+    orientacion:
+      "Podemos comenzar revisando las características de tu actividad y las inscripciones necesarias.",
+    icono: "inicio",
   },
   {
-    texto: "Necesito ordenar mis impuestos",
-    servicio: "impuestos",
+    id: "impuestos",
+    titulo: "Asesoramiento impositivo",
+    necesidad: "Organizar mis impuestos",
+    descripcion:
+      "Identificación de obligaciones fiscales, preparación de declaraciones y acompañamiento en su cumplimiento.",
+    puntos: [
+      "Monotributo y régimen general",
+      "IVA y Ganancias",
+      "Ingresos Brutos",
+      "Declaraciones y vencimientos",
+    ],
+    orientacion:
+      "Una primera conversación permite conocer tu situación fiscal, tus obligaciones y los aspectos que necesitás organizar.",
+    icono: "impuestos",
   },
   {
-    texto: "Tengo empleados",
-    servicio: "laboral",
+    id: "laboral",
+    titulo: "Gestión laboral",
+    necesidad: "Gestionar empleados",
+    descripcion:
+      "Acompañamiento en las tareas administrativas y obligaciones relacionadas con el personal de tu negocio.",
+    puntos: [
+      "Liquidación de haberes",
+      "Altas y bajas",
+      "Cargas sociales",
+      "Documentación laboral",
+    ],
+    orientacion:
+      "Podemos revisar las necesidades administrativas de tu equipo y definir el alcance del acompañamiento laboral.",
+    icono: "laboral",
   },
   {
-    texto: "Administro una empresa",
-    servicio: "contabilidad",
+    id: "contabilidad",
+    titulo: "Contabilidad para empresas",
+    necesidad: "Llevar mi empresa",
+    descripcion:
+      "Organización y análisis de la información contable para acompañar la gestión y las decisiones de tu empresa.",
+    puntos: [
+      "Registraciones contables",
+      "Estados contables",
+      "Asesoramiento societario",
+      "Información para la gestión",
+    ],
+    orientacion:
+      "El punto de partida es conocer la estructura de tu empresa y sus necesidades contables, administrativas e impositivas.",
+    icono: "empresa",
   },
 ];
 
 const pasos = [
   {
     numero: "01",
-    titulo: "Entendemos tu situación",
+    titulo: "Conocemos tu actividad",
     descripcion:
-      "Conversamos sobre tu actividad, el régimen en el que operás y las necesidades que querés resolver.",
-    detalle: "PRIMER CONTACTO",
+      "Conversamos sobre tu negocio, tu situación actual y aquello que necesitás resolver.",
+    resultado: "Comprender el punto de partida",
   },
   {
     numero: "02",
-    titulo: "Organizamos el trabajo",
+    titulo: "Definimos el trabajo",
     descripcion:
-      "Definimos los servicios necesarios, la documentación a reunir y una modalidad de comunicación.",
-    detalle: "DIAGNÓSTICO Y ALCANCE",
+      "Acordamos qué servicios necesitás, cómo vamos a trabajar y qué documentación debemos reunir.",
+    resultado: "Establecer un alcance claro",
   },
   {
     numero: "03",
-    titulo: "Hacemos seguimiento",
+    titulo: "Organizamos y acompañamos",
     descripcion:
-      "Trabajamos sobre las obligaciones de cada período y mantenemos ordenada la información relevante.",
-    detalle: "GESTIÓN CONTINUA",
+      "Trabajamos sobre las obligaciones acordadas y mantenemos una comunicación que permita darles seguimiento.",
+    resultado: "Dar continuidad a la gestión",
   },
 ];
 
-const vistasDocumento = [
+const preguntas = [
   {
-    nombre: "Documentación",
-    numero: "01",
-    titulo: "Todo empieza con información ordenada.",
-    descripcion:
-      "Un control claro de los documentos necesarios para trabajar sobre cada período.",
-    items: [
-      "Comprobantes de ventas",
-      "Comprobantes de compras",
-      "Movimientos y documentación",
-      "Información del período",
-    ],
+    pregunta: "¿Puedo consultar si todavía no empecé mi actividad?",
+    respuesta:
+      "Sí. Una consulta inicial permite conversar sobre tu proyecto y evaluar las inscripciones y obligaciones que podrían corresponderte.",
   },
   {
-    nombre: "Obligaciones",
-    numero: "02",
-    titulo: "Cada obligación, en su momento.",
-    descripcion:
-      "Identificación y seguimiento de los trámites y presentaciones que correspondan.",
-    items: [
-      "Revisión de obligaciones aplicables",
-      "Preparación de información",
-      "Control de vencimientos",
-      "Verificación de presentaciones",
-    ],
+    pregunta: "¿Cómo se determinan los honorarios?",
+    respuesta:
+      "La propuesta se define según las características de tu actividad, el volumen de trabajo y los servicios necesarios. El alcance y los honorarios se acuerdan antes de comenzar.",
   },
   {
-    nombre: "Seguimiento",
-    numero: "03",
-    titulo: "Información para avanzar.",
-    descripcion:
-      "Una visión más clara del trabajo realizado y los próximos pasos.",
-    items: [
-      "Resumen de tareas",
-      "Documentación pendiente",
-      "Próximas obligaciones",
-      "Consultas y seguimiento",
-    ],
+    pregunta: "¿Puedo cambiar de contador?",
+    respuesta:
+      "Podemos revisar tu situación y conversar sobre la documentación necesaria para organizar la transición y dar continuidad al trabajo.",
+  },
+  {
+    pregunta: "¿Es posible trabajar de manera remota?",
+    respuesta:
+      "La modalidad de trabajo puede contemplar reuniones virtuales e intercambio digital de documentación, según las necesidades del servicio.",
   },
 ];
 
@@ -178,39 +132,19 @@ const formularioInicial = {
   nombre: "",
   email: "",
   perfil: "",
-  servicio: "Asesoramiento impositivo",
+  servicio: "",
   mensaje: "",
 };
 
-/* =========================================
-   COMPONENTE PRINCIPAL
-========================================= */
+const endpointFormulario = (
+  import.meta.env.VITE_FORM_ENDPOINT || ""
+).trim();
 
-export default function App() {
-  const heroRef = useRef(null);
+const whatsapp = (
+  import.meta.env.VITE_CONTACT_WHATSAPP || ""
+).replace(/\D/g, "");
 
-  const progresoRef = useRef(null);
-  const [mostrarWhatsapp, setMostrarWhatsapp] = useState(false);
-
-  const [servicioActivo, setServicioActivo] = useState("impuestos");
-  const [vistaDocumento, setVistaDocumento] = useState(0);
-  const [formulario, setFormulario] = useState(formularioInicial);
-  const [enviando, setEnviando] = useState(false);
-  const [estadoEnvio, setEstadoEnvio] = useState(null);
-
-  const servicioSeleccionado = servicios.find(
-    (servicio) => servicio.id === servicioActivo
-  );
-
-  const documentoActual = vistasDocumento[vistaDocumento];
-
-  const endpointFormulario = import.meta.env.VITE_FORM_ENDPOINT;
-
-  const whatsapp = (
-    import.meta.env.VITE_CONTACT_WHATSAPP || ""
-  ).replace(/\D/g, "");
-
-  const emailContacto = (
+const emailContacto = (
   import.meta.env.VITE_CONTACT_EMAIL || ""
 ).trim();
 
@@ -218,118 +152,426 @@ const instagramContacto = (
   import.meta.env.VITE_CONTACT_INSTAGRAM || ""
 ).trim();
 
+const whatsappConfigurado = /^\d{8,15}$/.test(whatsapp);
+
+
+/* =========================================
+   ICONOS PROPIOS
+========================================= */
+
+function Icono({ tipo }) {
+  const paths = {
+    inicio: (
+      <>
+        <path d="M8 4h16l8 8v28H8z" />
+        <path d="M24 4v9h8" />
+        <path d="M15 25h10M20 20v10" />
+      </>
+    ),
+
+    impuestos: (
+      <>
+        <rect x="8" y="4" width="28" height="36" rx="2" />
+        <path d="M14 13h16M14 19h16M14 26h6M25 26h5M14 33h6M25 33h5" />
+      </>
+    ),
+
+    laboral: (
+      <>
+        <circle cx="18" cy="13" r="6" />
+        <path d="M5 36v-5a13 13 0 0 1 26 0v5" />
+        <path d="M29 8a6 6 0 0 1 0 12M35 24a10 10 0 0 1 5 9v3" />
+      </>
+    ),
+
+    empresa: (
+      <>
+        <path d="M5 40h34M10 40V16h13v24M23 40V5h12v35" />
+        <path d="M15 22h3M15 29h3M28 12h2M28 20h2M28 28h2" />
+      </>
+    ),
+  };
+
+  return (
+    <svg
+      viewBox="0 0 44 44"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[tipo]}
+    </svg>
+  );
+}
+
+
+/* =========================================
+   COMPONENTE PRINCIPAL
+========================================= */
+
+export default function App() {
+
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const [headerOculto, setHeaderOculto] = useState(false);
+  const [headerSolido, setHeaderSolido] = useState(false);
+
+  const [perfilOrientador, setPerfilOrientador] = useState("");
+  const [necesidad, setNecesidad] = useState("");
+
+  const [formulario, setFormulario] = useState(formularioInicial);
+  const [enviando, setEnviando] = useState(false);
+  const [estadoEnvio, setEstadoEnvio] = useState(null);
+
+  const [mostrarWhatsapp, setMostrarWhatsapp] = useState(false);
+
+  const headerRef = useRef(null);
+  const heroRef = useRef(null);
+  const menuRef = useRef(null);
+  const formularioRef = useRef(null);
+  const progresoRef = useRef(null);
+  const orientacionRef = useRef(null);
+
+  const servicioOrientado = servicios.find(
+    (servicio) => servicio.id === necesidad
+  );
+
+  const mensajeWhatsapp = encodeURIComponent(
+    "Hola, estuve viendo la demo de Margen y quisiera consultar sobre el desarrollo de una web similar."
+  );
+
+  const whatsappUrl = whatsappConfigurado
+    ? `https://wa.me/${whatsapp}?text=${mensajeWhatsapp}`
+    : "";
+
+
+  /* =========================================
+     HEADER DINÁMICO Y SCROLL
+  ========================================= */
+
   useEffect(() => {
-  let frameId = null;
 
-  function actualizarScroll() {
-    frameId = null;
+    let scrollAnterior = Math.max(0, window.scrollY);
+    let acumulado = 0;
+    let frame = null;
 
-    // Progreso de la línea
-    const linea = progresoRef.current;
+    function actualizar() {
 
-    if (linea) {
-      const rect = linea.getBoundingClientRect();
+      frame = null;
 
-      const inicio = window.innerHeight * 0.85;
-      const fin = window.innerHeight * 0.25;
-
-      const progreso = Math.max(
+      const maximo = Math.max(
         0,
-        Math.min(1, (inicio - rect.top) / (inicio - fin))
+        document.documentElement.scrollHeight -
+          window.innerHeight
       );
 
-      linea.style.setProperty("--progreso", progreso.toString());
+      const actual = Math.max(
+        0,
+        Math.min(window.scrollY, maximo)
+      );
+
+      const diferencia = actual - scrollAnterior;
+
+      scrollAnterior = actual;
+
+      setHeaderSolido(actual > 25);
+
+      const tieneFoco =
+        headerRef.current?.querySelector(":focus-visible");
+
+      if (actual < 90 || menuAbierto || tieneFoco) {
+
+        setHeaderOculto(false);
+        acumulado = 0;
+
+      } else {
+
+        if (
+          diferencia !== 0 &&
+          Math.sign(diferencia) !== Math.sign(acumulado)
+        ) {
+          acumulado = 0;
+        }
+
+        acumulado += diferencia;
+
+        if (acumulado > 25) {
+
+          setHeaderOculto(true);
+          acumulado = 0;
+
+        } else if (acumulado < -12) {
+
+          setHeaderOculto(false);
+          acumulado = 0;
+
+        }
+
+      }
+
+      const finalHero =
+        heroRef.current?.getBoundingClientRect().bottom ?? 0;
+
+      const contacto = document
+        .getElementById("contacto")
+        ?.getBoundingClientRect();
+
+      setMostrarWhatsapp(
+        finalHero < 0 &&
+        Boolean(
+          contacto &&
+          contacto.top > window.innerHeight * 0.6
+        )
+      );
+
+      const progreso = progresoRef.current;
+
+      if (progreso) {
+
+        const rect = progreso.getBoundingClientRect();
+
+        const inicio = window.innerHeight * 0.9;
+        const fin = window.innerHeight * 0.3;
+
+        const valor = Math.max(
+          0,
+          Math.min(
+            1,
+            (inicio - rect.top) / (inicio - fin)
+          )
+        );
+
+        progreso.style.setProperty(
+          "--progreso",
+          String(valor)
+        );
+
+      }
+
     }
 
-    // Mostrar WhatsApp después del hero
-    const finalHero =
-      heroRef.current?.getBoundingClientRect().bottom ?? 0;
+    function solicitarActualizacion() {
 
-    const contacto = document
-      .getElementById("contacto")
-      ?.getBoundingClientRect();
+      if (frame === null) {
 
-    const llegoAContacto =
-      contacto && contacto.top < window.innerHeight * 0.8;
+        frame = requestAnimationFrame(actualizar);
 
-    setMostrarWhatsapp(
-      finalHero < window.innerHeight * 0.15 &&
-      !llegoAContacto
+      }
+
+    }
+
+    actualizar();
+
+    window.addEventListener(
+      "scroll",
+      solicitarActualizacion,
+      { passive: true }
     );
-  }
 
-  function solicitarActualizacion() {
-    if (frameId === null) {
-      frameId = window.requestAnimationFrame(actualizarScroll);
+    window.addEventListener(
+      "resize",
+      solicitarActualizacion
+    );
+
+    return () => {
+
+      window.removeEventListener(
+        "scroll",
+        solicitarActualizacion
+      );
+
+      window.removeEventListener(
+        "resize",
+        solicitarActualizacion
+      );
+
+      if (frame !== null) {
+
+        cancelAnimationFrame(frame);
+
+      }
+
+    };
+
+  }, [menuAbierto]);
+
+
+  /* =========================================
+     MENÚ MÓVIL
+  ========================================= */
+
+  useEffect(() => {
+
+    function cerrarConEscape(event) {
+
+      if (event.key === "Escape" && menuAbierto) {
+
+        setMenuAbierto(false);
+        menuRef.current?.focus();
+
+      }
+
     }
-  }
 
-  actualizarScroll();
+    function cerrarDesdeFuera(event) {
 
-  window.addEventListener("scroll", solicitarActualizacion, {
-    passive: true,
-  });
+      if (!headerRef.current?.contains(event.target)) {
 
-  window.addEventListener("resize", solicitarActualizacion);
+        setMenuAbierto(false);
 
-  return () => {
-    window.removeEventListener("scroll", solicitarActualizacion);
-    window.removeEventListener("resize", solicitarActualizacion);
+      }
 
-    if (frameId !== null) {
-      window.cancelAnimationFrame(frameId);
     }
-  };
-}, []);
 
-  /* Movimiento del hero */
+    function adaptarPantalla() {
 
-  function handlePointerMove(event) {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+      if (window.innerWidth > 900) {
+
+        setMenuAbierto(false);
+
+      }
+
+    }
+
+    document.addEventListener("keydown", cerrarConEscape);
+    document.addEventListener("pointerdown", cerrarDesdeFuera);
+
+    window.addEventListener("resize", adaptarPantalla);
+
+    return () => {
+
+      document.removeEventListener(
+        "keydown",
+        cerrarConEscape
+      );
+
+      document.removeEventListener(
+        "pointerdown",
+        cerrarDesdeFuera
+      );
+
+      window.removeEventListener(
+        "resize",
+        adaptarPantalla
+      );
+
+    };
+
+  }, [menuAbierto]);
+
+
+  /* =========================================
+     ANIMACIONES DURANTE EL SCROLL
+  ========================================= */
+
+  useEffect(() => {
+
+    const elementos = document.querySelectorAll(".reveal");
 
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      !("IntersectionObserver" in window) ||
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
     ) {
       return;
     }
 
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    const observador = new IntersectionObserver(
+      (entradas) => {
 
-    heroRef.current?.style.setProperty("--move-x", `${x * 22}px`);
-    heroRef.current?.style.setProperty("--move-y", `${y * 22}px`);
+        entradas.forEach((entrada) => {
+
+          if (entrada.isIntersecting) {
+
+            entrada.target.classList.add("is-visible");
+
+            observador.unobserve(entrada.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.08,
+      }
+    );
+
+    elementos.forEach((elemento) => {
+
+      elemento.classList.add("reveal-ready");
+
+      observador.observe(elemento);
+
+    });
+
+    return () => {
+
+      observador.disconnect();
+
+      elementos.forEach((elemento) => {
+
+        elemento.classList.remove("reveal-ready");
+
+      });
+
+    };
+
+  }, []);
+
+
+  /* =========================================
+     ORIENTADOR DE CONSULTAS
+  ========================================= */
+
+  function seleccionarNecesidad(id) {
+
+    setNecesidad(id);
+
   }
 
-  function resetPointer() {
-    heroRef.current?.style.setProperty("--move-x", "0px");
-    heroRef.current?.style.setProperty("--move-y", "0px");
-  }
+  function iniciarConsulta(servicio, perfil = "") {
 
-  /* Interacción con servicios */
-
-  function seleccionarServicio(id) {
-    setServicioActivo(id);
-  }
-
-  function consultarServicio() {
     setFormulario((actual) => ({
       ...actual,
-      servicio: servicioSeleccionado.titulo,
+      perfil: perfil || actual.perfil,
+      servicio: servicio,
     }));
 
-    const reducirMovimiento = window.matchMedia(
+    setEstadoEnvio(null);
+
+    const movimientoReducido = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    document.getElementById("contacto")?.scrollIntoView({
-      behavior: reducirMovimiento ? "auto" : "smooth",
+    formularioRef.current?.scrollIntoView({
+      behavior: movimientoReducido ? "auto" : "smooth",
+      block: "start",
     });
+
   }
 
-  /* Formulario */
+  function consultarDesdeOrientador() {
+
+    if (!servicioOrientado) return;
+
+    iniciarConsulta(
+      servicioOrientado.titulo,
+      perfilOrientador
+    );
+
+  }
+
+
+  /* =========================================
+     FORMULARIO DE CONTACTO
+  ========================================= */
 
   function actualizarCampo(event) {
+
     const { name, value } = event.target;
 
     setFormulario((actual) => ({
@@ -338,830 +580,1188 @@ const instagramContacto = (
     }));
 
     setEstadoEnvio(null);
+
   }
 
   async function enviarFormulario(event) {
+
     event.preventDefault();
 
+    if (enviando) return;
+
+    if (
+      !formulario.nombre.trim() ||
+      !formulario.mensaje.trim()
+    ) {
+
+      setEstadoEnvio({
+        tipo: "error",
+        mensaje:
+          "Completá el nombre y el mensaje para continuar.",
+      });
+
+      return;
+
+    }
+
     if (!endpointFormulario) {
+
       setEstadoEnvio({
         tipo: "info",
         mensaje:
-          "El formulario está en modo demostración. Todavía no se configuró el envío.",
+          "La demostración se completó correctamente. No se enviaron datos porque el servicio de envío no está configurado.",
       });
+
       return;
+
     }
 
     setEnviando(true);
     setEstadoEnvio(null);
 
     try {
-      const response = await fetch(endpointFormulario, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          ...formulario,
-          _subject: "Nueva consulta desde Margen",
-        }),
-      });
 
-      if (!response.ok) {
-        throw new Error("Error al enviar formulario");
+      const respuesta = await fetch(
+        endpointFormulario,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            ...formulario,
+            _subject: "Consulta desde la demo de Margen",
+          }),
+        }
+      );
+
+      if (!respuesta.ok) {
+
+        throw new Error("No se pudo enviar");
+
       }
 
       setEstadoEnvio({
         tipo: "success",
         mensaje:
-          "Tu consulta fue enviada correctamente. Gracias por escribirnos.",
+          "Tu consulta de demostración fue enviada correctamente al responsable del proyecto.",
       });
 
       setFormulario(formularioInicial);
+
     } catch {
+
       setEstadoEnvio({
         tipo: "error",
         mensaje:
-          "No pudimos enviar tu consulta. Intentá nuevamente.",
+          "No pudimos enviar el mensaje. Intentá nuevamente.",
       });
+
     } finally {
+
       setEnviando(false);
+
     }
+
   }
 
-  const mensajeWhatsapp = encodeURIComponent(
-    `Hola, quisiera consultar por ${formulario.servicio}.`
-  );
+
+  /* =========================================
+     INTERFAZ
+  ========================================= */
 
   return (
+
     <div className="site">
+
+      <a className="skip-link" href="#contenido">
+        Saltar al contenido
+      </a>
+
+
       {/* HEADER */}
 
-      <header className="header">
-        <a
-          href="#inicio"
-          className="brand"
-          aria-label="Margen, inicio"
-        >
-          <span className="brand-name">
-            margen<span className="brand-dot">.</span>
-          </span>
-          <span className="brand-subtitle">ESTUDIO CONTABLE</span>
-        </a>
+      <header
+        ref={headerRef}
+        className={[
+          "header",
+          headerSolido ? "header-solid" : "",
+          headerOculto && !menuAbierto
+            ? "header-hidden"
+            : "",
+        ].join(" ")}
+        onFocusCapture={() => setHeaderOculto(false)}
+      >
 
-        <nav className="nav" aria-label="Navegación principal">
-          <a href="#inicio">Inicio</a>
-          <a href="#enfoque">Enfoque</a>
-          <a href="#servicios">Servicios</a>
-          <a href="#estudio">Estudio</a>
-        </nav>
+        <div className="container header-inner">
 
-        <a className="header-cta" href="#contacto">
-          Hablemos
-        </a>
+          <a
+            className="brand"
+            href="#inicio"
+            aria-label="Margen, inicio"
+          >
+
+            <span className="brand-name">
+              margen<span>.</span>
+            </span>
+
+            <small>ESTUDIO CONTABLE</small>
+
+          </a>
+
+          <nav
+            className="desktop-nav"
+            aria-label="Navegación principal"
+          >
+
+            <a href="#servicios">Servicios</a>
+            <a href="#metodo">Cómo trabajamos</a>
+            <a href="#estudio">El estudio</a>
+
+          </nav>
+
+          <a className="header-cta" href="#contacto">
+            Hablemos
+          </a>
+
+          <button
+            ref={menuRef}
+            className="menu-toggle"
+            type="button"
+            aria-expanded={menuAbierto}
+            aria-controls="mobile-nav"
+            onClick={() => {
+
+              setMenuAbierto(!menuAbierto);
+              setHeaderOculto(false);
+
+            }}
+          >
+
+            {menuAbierto ? "Cerrar" : "Menú"}
+
+            <span className="menu-icon" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+
+          </button>
+
+          <nav
+            id="mobile-nav"
+            className="mobile-nav"
+            aria-label="Navegación móvil"
+            hidden={!menuAbierto}
+          >
+
+            <a
+              href="#inicio"
+              onClick={() => setMenuAbierto(false)}
+            >
+              Inicio
+            </a>
+
+            <a
+              href="#servicios"
+              onClick={() => setMenuAbierto(false)}
+            >
+              Servicios
+            </a>
+
+            <a
+              href="#metodo"
+              onClick={() => setMenuAbierto(false)}
+            >
+              Cómo trabajamos
+            </a>
+
+            <a
+              href="#estudio"
+              onClick={() => setMenuAbierto(false)}
+            >
+              El estudio
+            </a>
+
+            <a
+              className="button"
+              href="#contacto"
+              onClick={() => setMenuAbierto(false)}
+            >
+              Iniciar una consulta
+            </a>
+
+          </nav>
+
+        </div>
+
       </header>
 
-      <main>
-        {/* 01 — HERO */}
+
+      <main id="contenido">
+
+        {/* HERO */}
 
         <section
           className="hero"
           id="inicio"
           ref={heroRef}
           aria-labelledby="hero-title"
-          onPointerMove={handlePointerMove}
-          onPointerLeave={resetPointer}
         >
-          <div className="hero-orbits" aria-hidden="true">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="orbit-point" />
+
+          <div className="hero-background" aria-hidden="true">
+
+            <span />
+            <span />
+            <span />
+
           </div>
 
-          <span
-            className="hero-side hero-side-left"
-            aria-hidden="true"
-          >
-            CONTABILIDAD / ASESORAMIENTO
-          </span>
+          <div className="container hero-layout">
 
-          <span
-            className="hero-side hero-side-right"
-            aria-hidden="true"
-          >
-            CLARIDAD PARA DECIDIR
-          </span>
+            <div className="hero-copy">
 
-          <div className="hero-content">
-            <p className="eyebrow hero-eyebrow">
-              MARGEN / ESTUDIO CONTABLE E IMPOSITIVO
-            </p>
+              <p className="eyebrow hero-enter">
 
-            <h1 className="hero-title" id="hero-title">
-              Contabilidad clara.
-              <br />
-              <em>Decisiones con perspectiva.</em>
-            </h1>
+                <span className="accent-line" />
 
-            <p className="hero-description">
-              Asesoramiento impositivo, liquidación de sueldos y
-              gestión contable para profesionales, emprendedores
-              y PyMEs.
-            </p>
+                Asesoramiento contable e impositivo
 
-            <div className="hero-acciones">
-              <a href="#contacto" className="button-primary">
-                Hacer una consulta
-              </a>
-
-              <a href="#servicios" className="hero-link">
-                Explorar servicios
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-bottom">
-            <span>MONOTRIBUTO / IMPUESTOS</span>
-
-            <a href="#enfoque" className="scroll-indicator">
-              EXPLORAR
-              <span className="scroll-line" aria-hidden="true" />
-            </a>
-
-            <span>SOCIEDADES / SUELDOS</span>
-          </div>
-        </section>
-
-        {/* 02 — PERFILES DE CLIENTES */}
-
-        <section className="enfoque" id="enfoque">
-          <div className="section-heading">
-            <div className="section-label reveal">
-              <span className="label-line" />
-              <span>01 / A QUIÉNES ACOMPAÑAMOS</span>
-            </div>
-
-            <div className="section-intro reveal">
-              <h2>
-                Cada actividad tiene
-                <br />
-                <em>sus propias necesidades.</em>
-              </h2>
-
-              <p>
-                No requiere lo mismo quien comienza a facturar
-                que una empresa con empleados. Por eso el
-                asesoramiento se adapta a cada actividad
-                y a sus obligaciones.
               </p>
-            </div>
-          </div>
 
-          <div className="principios perfiles-grid">
-            {perfiles.map((perfil) => (
-              <article className="principio perfil reveal" key={perfil.numero}>
-                <span className="principio-numero">
-                  {perfil.numero} / 03
+              <h1 id="hero-title">
+
+                <span className="title-mask">
+                  <span>Contabilidad</span>
                 </span>
 
-                <div className="perfil-contenido">
-                  <span className="perfil-etiqueta">
-                    {perfil.etiqueta}
-                  </span>
+                <span className="title-mask">
+                  <span>para quienes</span>
+                </span>
 
-                  <h3>{perfil.titulo}</h3>
-                  <p>{perfil.descripcion}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+                <span className="title-mask title-accent">
+                  <span>hacen negocios.</span>
+                </span>
 
-          <div className="enfoque-bottom">
-            <span>MARGEN / ASESORAMIENTO CONTABLE</span>
-            <span>CADA ACTIVIDAD, UNA NECESIDAD DISTINTA</span>
-          </div>
-        </section>
+              </h1>
 
-        {/* 03 — SERVICIOS */}
+              <p className="hero-description hero-enter">
 
-        <section className="servicios" id="servicios">
-          <div className="servicios-top reveal">
-            <div className="section-kicker">
-              <span className="kicker-line" />
-              02 / SERVICIOS
-            </div>
+                Desde tu primera factura hasta la gestión
+                de una empresa. Te acompañamos para que
+                entiendas tus obligaciones y puedas
+                concentrarte en tu actividad.
 
-            <div className="servicios-intro">
-              <h2>
-                Servicios contables,
-                <br />
-                <span>sin vueltas.</span>
-              </h2>
-
-              <p>
-                Desde las primeras inscripciones hasta
-                la administración de una empresa.
-                Conocé las áreas en las que podemos acompañarte.
               </p>
-            </div>
-          </div>
 
-          {/* Selector de necesidades */}
+              <div className="hero-links hero-enter">
 
-          <div className="necesidades reveal">
-            <div className="necesidades-intro">
-              <span>ENCONTRÁ TU SERVICIO</span>
-              <h3>¿Qué necesitás resolver?</h3>
-            </div>
+                <a className="text-link" href="#servicios">
+                  Conocé nuestros servicios
+                </a>
 
-            <div
-              className="necesidades-opciones"
-              role="group"
-              aria-label="Seleccionar una necesidad"
-            >
-              {necesidades.map((necesidad) => (
-                <button
-                  type="button"
-                  key={necesidad.servicio}
-                  className={`necesidad-btn ${
-                    servicioActivo === necesidad.servicio
-                      ? "seleccionada"
-                      : ""
-                  }`}
-                  aria-pressed={
-                    servicioActivo === necesidad.servicio
-                  }
-                  onClick={() =>
-                    seleccionarServicio(necesidad.servicio)
-                  }
-                >
-                  {necesidad.texto}
-                  <span aria-hidden="true">↗</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="servicios-layout">
-            <div className="servicios-lista reveal">
-              {servicios.map((servicio) => (
-                <button
-                  type="button"
-                  key={servicio.id}
-                  className={`servicio-item ${
-                    servicioActivo === servicio.id ? "activo" : ""
-                  }`}
-                  aria-pressed={servicioActivo === servicio.id}
-                  onClick={() =>
-                    seleccionarServicio(servicio.id)
-                  }
-                >
-                  <span className="servicio-numero">
-                    {servicio.numero}
-                  </span>
-
-                  <span className="servicio-nombre">
-                    {servicio.titulo}
-                  </span>
-
-                  <span
-                    className="servicio-simbolo"
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <article
-              className="servicio-detalle reveal"
-              aria-label="Detalle del servicio seleccionado"
-            >
-              <div className="detalle-superior">
-                <span>{servicioSeleccionado.etiqueta}</span>
-                <span>{servicioSeleccionado.numero} / 04</span>
               </div>
 
+              <div className="hero-note hero-enter">
+
+                <span />
+
+                <p>
+                  Información clara.
+                  Acompañamiento profesional.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            {/* ORIENTADOR INTERACTIVO */}
+
+            <div
+              className="orientador"
+              aria-labelledby="orientador-title"
+            >
+
+              <div className="orientador-header">
+
+                <span>Orientación inicial</span>
+
+                <span className="orientador-marca">
+                  m.
+                </span>
+
+              </div>
+
+              <h2 id="orientador-title">
+                ¿Qué necesitás resolver?
+              </h2>
+
+              <p className="orientador-intro">
+                Encontrá un punto de partida para tu consulta.
+              </p>
+
+              <div className="orientador-campo">
+
+                <label htmlFor="perfil-orientador">
+                  ¿A qué te dedicás?
+                </label>
+
+                <select
+                  id="perfil-orientador"
+                  value={perfilOrientador}
+                  onChange={(event) =>
+                    setPerfilOrientador(event.target.value)
+                  }
+                >
+
+                  <option value="">
+                    Seleccioná tu actividad
+                  </option>
+
+                  {perfiles.map((perfil) => (
+
+                    <option key={perfil} value={perfil}>
+                      {perfil}
+                    </option>
+
+                  ))}
+
+                </select>
+
+              </div>
+
+              <fieldset className="orientador-necesidades">
+
+                <legend>
+                  ¿En qué podemos ayudarte?
+                </legend>
+
+                <div className="necesidades-grid">
+
+                  {servicios.map((servicio) => (
+
+                    <button
+                      key={servicio.id}
+                      type="button"
+                      className={`necesidad ${
+                        necesidad === servicio.id
+                          ? "seleccionada"
+                          : ""
+                      }`}
+                      aria-pressed={necesidad === servicio.id}
+                      onClick={() =>
+                        seleccionarNecesidad(servicio.id)
+                      }
+                    >
+
+                      <span
+                        className="selection-mark"
+                        aria-hidden="true"
+                      />
+
+                      {servicio.necesidad}
+
+                    </button>
+
+                  ))}
+
+                </div>
+
+              </fieldset>
+
               <div
-                key={servicioActivo}
-                className="detalle-contenido detalle-animado"
+                className="orientador-resultado"
+                ref={orientacionRef}
                 aria-live="polite"
                 aria-atomic="true"
               >
-                <h3>{servicioSeleccionado.titulo}</h3>
-                <p>{servicioSeleccionado.descripcion}</p>
 
-                <ul className="detalle-lista">
-                  {servicioSeleccionado.puntos.map((punto) => (
-                    <li key={punto}>{punto}</li>
-                  ))}
-                </ul>
+                {servicioOrientado ? (
+
+                  <div
+                    key={servicioOrientado.id}
+                    className="resultado-contenido"
+                  >
+
+                    <p className="resultado-label">
+                      Área de atención sugerida
+                    </p>
+
+                    <h3>{servicioOrientado.titulo}</h3>
+
+                    <p>{servicioOrientado.orientacion}</p>
+
+                  </div>
+
+                ) : (
+
+                  <div className="resultado-contenido">
+
+                    <p className="resultado-label">
+                      Tu punto de partida
+                    </p>
+
+                    <h3>Empecemos por tu actividad.</h3>
+
+                    <p>
+                      Seleccioná lo que necesitás resolver
+                      para conocer el área de atención
+                      correspondiente.
+                    </p>
+
+                  </div>
+
+                )}
+
               </div>
 
               <button
-                className="detalle-cta"
+                className="button orientador-cta"
                 type="button"
-                onClick={consultarServicio}
+                disabled={!servicioOrientado}
+                onClick={consultarDesdeOrientador}
               >
-                Consultar por este servicio
-                <span aria-hidden="true">↗</span>
+                Continuar con mi consulta
               </button>
-            </article>
-          </div>
 
-          <div className="servicios-cierre">
-            <span>OBLIGACIONES CLARAS / INFORMACIÓN ORDENADA</span>
-            <span>ASESORAMIENTO SEGÚN TU ACTIVIDAD</span>
-          </div>
-        </section>
-
-        {/* 04 — METODOLOGÍA */}
-
-        <section className="metodo" id="metodo">
-          <div className="metodo-encabezado reveal">
-            <div className="section-kicker">
-              <span className="kicker-line" />
-              03 / CÓMO TRABAJAMOS
-            </div>
-
-            <h2>
-              Un proceso claro
-              <br />
-              <em>desde el primer día.</em>
-            </h2>
-
-            <p>
-              Cada etapa tiene un objetivo: comprender tu situación,
-              organizar las tareas necesarias y mantener
-              un seguimiento de las obligaciones.
-            </p>
-          </div>
-
-          <div
-            className="metodo-progreso"
-            ref={progresoRef}
-            aria-hidden="true"
-          >
-            <span />
-          </div>
-
-          <div className="metodo-pasos">
-            {pasos.map((paso) => (
-              <article
-                className="metodo-paso reveal"
-                key={paso.numero}
-              >
-                <div className="paso-superior">
-                  <span>{paso.numero} / 03</span>
-                  <span>{paso.detalle}</span>
-                </div>
-
-                <h3>{paso.titulo}</h3>
-                <p>{paso.descripcion}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* 05 — EL ESTUDIO */}
-
-        <section className="estudio" id="estudio">
-          <div className="estudio-grid">
-            <div className="estudio-texto reveal">
-              <div className="section-kicker">
-                <span className="kicker-line" />
-                04 / NUESTRA FORMA DE TRABAJAR
-              </div>
-
-              <h2>
-                El orden no es
-                <br />
-                solo contable.
-                <br />
-                <em>También es tranquilidad.</em>
-              </h2>
-
-              <p>
-                Una buena gestión empieza con documentos organizados,
-                obligaciones identificadas y comunicación constante.
-                El objetivo es que entiendas qué se está haciendo
-                y qué necesita atención.
+              <p className="orientador-nota">
+                Orientación general. No constituye
+                asesoramiento fiscal personalizado.
               </p>
 
-              <div className="estudio-valores">
-                <div>
-                  <span>01</span>
-                  <strong>Documentación organizada</strong>
-                </div>
-                <div>
-                  <span>02</span>
-                  <strong>Seguimiento de obligaciones</strong>
-                </div>
-                <div>
-                  <span>03</span>
-                  <strong>Información para decidir</strong>
-                </div>
-              </div>
-
-              <a href="#contacto" className="estudio-enlace">
-                Consultar por asesoramiento
-                <span aria-hidden="true">↗</span>
-              </a>
             </div>
 
-            {/* Documento visual interactivo */}
+          </div>
 
-            <div className="estudio-grafica estudio-grafica-documento reveal">
-              <div className="documento-marco">
-                <div className="documento-label-externo">
-                  <span>UNA FORMA DE ORGANIZAR LA INFORMACIÓN</span>
-                  <span>01 — 03</span>
-                </div>
+          <div className="container hero-bottom">
 
-                <div className="documento-hoja">
-                  <div className="documento-cabecera">
-                    <span className="documento-logo">m.</span>
-                    <span className="documento-referencia">
-                      ORGANIZACIÓN CONTABLE
-                      <br />
-                      EJEMPLO ILUSTRATIVO
-                    </span>
-                  </div>
+            <p>Contabilidad aplicada a tu actividad.</p>
 
-                  <div
-                    className="documento-tabs"
-                    role="group"
-                    aria-label="Explorar etapas del trabajo contable"
-                  >
-                    {vistasDocumento.map((vista, index) => (
-                      <button
-                        type="button"
-                        key={vista.numero}
-                        className={
-                          vistaDocumento === index ? "activa" : ""
-                        }
-                        aria-pressed={vistaDocumento === index}
-                        onClick={() => setVistaDocumento(index)}
-                      >
-                        {vista.nombre}
-                      </button>
-                    ))}
-                  </div>
+            <span>Proyecto conceptual</span>
 
-                  <div
-                    key={vistaDocumento}
-                    className="documento-cuerpo"
-                    aria-live="polite"
-                    aria-atomic="true"
-                  >
-                    <div className="documento-meta">
-                      <span>ETAPA {documentoActual.numero} / 03</span>
-                      <span>SEGUIMIENTO</span>
-                    </div>
+          </div>
 
-                    <h3>{documentoActual.titulo}</h3>
-                    <p>{documentoActual.descripcion}</p>
+        </section>
 
-                    <ul className="documento-checklist">
-                      {documentoActual.items.map((item, index) => (
-                        <li key={item}>
-                          <span className="documento-item-numero">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span>{item}</span>
-                          <span
-                            className="documento-item-marca"
-                            aria-hidden="true"
-                          >
-                            ↗
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
 
-                  <div className="documento-pie">
-                    <span>MARGEN / ESTUDIO CONTABLE</span>
-                    <span>DOCUMENTO DEMOSTRATIVO</span>
-                  </div>
-                </div>
+        {/* FRANJA DE ACTIVIDADES */}
 
-                <p className="documento-aclaracion">
-                  Ejemplo conceptual. No contiene información
-                  de clientes reales.
+        <div className="activity-strip">
+
+          <div className="container activity-inner">
+
+            <span>Profesionales independientes</span>
+            <span>Emprendedores</span>
+            <span>Comercios</span>
+            <span>Empresas y PyMEs</span>
+
+          </div>
+
+        </div>
+
+
+        {/* SERVICIOS */}
+
+        <section className="services section" id="servicios">
+
+          <div className="container">
+
+            <div className="section-heading reveal">
+
+              <div>
+
+                <p className="section-label">
+                  Áreas de trabajo
                 </p>
+
+                <h2>
+                  Cada actividad requiere
+                  una mirada diferente.
+                </h2>
+
               </div>
+
+              <p className="section-description">
+                Desde los primeros pasos de un emprendimiento
+                hasta las obligaciones de una empresa en
+                funcionamiento. Conocé cómo podemos acompañarte.
+              </p>
+
             </div>
+
+            <div className="services-grid">
+
+              {servicios.map((servicio) => (
+
+                <article
+                  className="service reveal"
+                  key={servicio.id}
+                >
+
+                  <div className="service-icon">
+
+                    <Icono tipo={servicio.icono} />
+
+                  </div>
+
+                  <h3>{servicio.titulo}</h3>
+
+                  <p>{servicio.descripcion}</p>
+
+                  <ul>
+
+                    {servicio.puntos.map((punto) => (
+
+                      <li key={punto}>{punto}</li>
+
+                    ))}
+
+                  </ul>
+
+                  <button
+                    className="service-link"
+                    type="button"
+                    onClick={() =>
+                      iniciarConsulta(servicio.titulo)
+                    }
+                  >
+                    Consultar por este servicio
+                  </button>
+
+                </article>
+
+              ))}
+
+            </div>
+
           </div>
+
         </section>
 
-        {/* 06 — CONTACTO */}
 
-        <section className="contacto" id="contacto">
-          <div className="contacto-grid">
-            <div className="contacto-info reveal">
-              <div className="section-kicker">
-                <span className="kicker-line" />
-                05 / CONTACTO
-              </div>
+        {/* METODOLOGÍA */}
+
+        <section className="method section" id="metodo">
+
+          <div className="container">
+
+            <div className="method-heading reveal">
+
+              <p className="section-label">
+                Cómo trabajamos
+              </p>
 
               <h2>
-                Empecemos por
+                Saber qué hacemos.
                 <br />
-                <em>tu consulta.</em>
+                Entender por qué.
               </h2>
 
               <p>
-                Contanos a qué te dedicás y qué necesitás resolver.
-                Es el primer paso para encontrar el asesoramiento
-                adecuado para tu actividad.
+                Una relación profesional empieza con
+                objetivos claros y una forma de trabajar
+                que puedas comprender.
               </p>
-
-              <div className="contacto-pasos">
-                <div>
-                  <span>01</span>
-                  <p>Completás el formulario con tu consulta.</p>
-                </div>
-                <div>
-                  <span>02</span>
-                  <p>El mensaje llega al correo del estudio.</p>
-                </div>
-                <div>
-                  <span>03</span>
-                  <p>El equipo puede contactarte para continuar.</p>
-                </div>
-              </div>
-
-              <div className="contacto-canales">
-  <span className="contacto-canales-titulo">
-    TAMBIÉN PODÉS CONTACTARNOS POR
-  </span>
-
-  <div className="contacto-canales-links">
-    {emailContacto && (
-      <a href={`mailto:${emailContacto}`}>
-        Email
-      </a>
-    )}
-
-    {whatsapp && (
-      <a
-        href={`https://wa.me/${whatsapp}?text=${mensajeWhatsapp}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        WhatsApp
-      </a>
-    )}
-
-    {instagramContacto && (
-      <a
-        href={instagramContacto}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Instagram
-      </a>
-    )}
-  </div>
-</div>
 
             </div>
 
-            <div className="formulario-contenedor reveal">
-              <div className="formulario-cabecera">
-                <span>CONSULTAS Y ASESORAMIENTO</span>
-                <span>MARGEN / CONTACTO</span>
+            <div
+              ref={progresoRef}
+              className="method-progress"
+              aria-hidden="true"
+            >
+
+              <span />
+
+            </div>
+
+            <ol className="method-steps">
+
+              {pasos.map((paso) => (
+
+                <li
+                  className="method-step reveal"
+                  key={paso.numero}
+                >
+
+                  <span className="method-number">
+                    {paso.numero}
+                  </span>
+
+                  <h3>{paso.titulo}</h3>
+
+                  <p>{paso.descripcion}</p>
+
+                  <div className="method-result">
+
+                    <span>Objetivo</span>
+
+                    <strong>{paso.resultado}</strong>
+
+                  </div>
+
+                </li>
+
+              ))}
+
+            </ol>
+
+          </div>
+
+        </section>
+
+
+        {/* EL ESTUDIO */}
+
+        <section className="studio section" id="estudio">
+
+          <div className="container studio-layout">
+
+            <div className="studio-identity reveal">
+
+              <div className="studio-mark">
+                m<span>.</span>
+              </div>
+
+              <p>
+                Estudio contable e impositivo
+              </p>
+
+              <div className="studio-identity-bottom">
+
+                <span>Margen.</span>
+
+                <span>Una forma de trabajar.</span>
+
+              </div>
+
+            </div>
+
+            <div className="studio-copy reveal">
+
+              <p className="section-label">
+                El estudio
+              </p>
+
+              <h2>
+                La información tiene valor
+                cuando te permite decidir.
+              </h2>
+
+              <p>
+                En Margen proponemos un acompañamiento
+                que va más allá de completar tareas
+                administrativas. Buscamos que conozcas
+                tu situación y entiendas qué necesita
+                atención en cada momento.
+              </p>
+
+              <div className="studio-principles">
+
+                <div>
+
+                  <span>Claridad</span>
+
+                  <p>
+                    Explicaciones comprensibles y
+                    obligaciones identificadas.
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <span>Organización</span>
+
+                  <p>
+                    Documentación y tareas con
+                    un criterio de trabajo definido.
+                  </p>
+
+                </div>
+
+                <div>
+
+                  <span>Continuidad</span>
+
+                  <p>
+                    Una comunicación que permita
+                    dar seguimiento a tu actividad.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        {/* PREGUNTAS FRECUENTES */}
+
+        <section className="faq section" id="preguntas">
+
+          <div className="container faq-layout">
+
+            <div className="faq-intro reveal">
+
+              <p className="section-label">
+                Antes de comenzar
+              </p>
+
+              <h2>
+                Algunas dudas habituales.
+              </h2>
+
+              <p className="section-description">
+                Lo que necesitás saber antes de
+                realizar tu primera consulta.
+              </p>
+
+            </div>
+
+            <div className="faq-list reveal">
+
+              {preguntas.map((item) => (
+
+                <details
+                  className="faq-item"
+                  key={item.pregunta}
+                  name="preguntas-margen"
+                >
+
+                  <summary>
+
+                    {item.pregunta}
+
+                    <span aria-hidden="true" />
+
+                  </summary>
+
+                  <p>{item.respuesta}</p>
+
+                </details>
+
+              ))}
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        {/* CONTACTO */}
+
+        <section
+          className="contact section"
+          id="contacto"
+          ref={formularioRef}
+        >
+
+          <div className="container contact-layout">
+
+            <div className="contact-copy reveal">
+
+              <p className="section-label">
+                Primer contacto
+              </p>
+
+              <h2>
+                Hablemos de
+                <br />
+                tu negocio.
+              </h2>
+
+              <p>
+                Contanos a qué te dedicás y qué necesitás
+                resolver. Es el primer paso para conocer
+                tu situación y conversar sobre una
+                propuesta de trabajo.
+              </p>
+
+              <div className="contact-channels">
+
+                {(emailContacto ||
+                  whatsappConfigurado ||
+                  instagramContacto) && (
+
+                  <p>También podemos conversar por</p>
+
+                )}
+
+                <div>
+
+                  {emailContacto && (
+
+                    <a href={`mailto:${emailContacto}`}>
+                      Email
+                    </a>
+
+                  )}
+
+                  {whatsappConfigurado && (
+
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      WhatsApp
+                    </a>
+
+                  )}
+
+                  {instagramContacto && (
+
+                    <a
+                      href={instagramContacto}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Instagram
+                    </a>
+
+                  )}
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div className="contact-panel reveal">
+
+              <div className="contact-panel-header">
+
+                <span>Consultas y asesoramiento</span>
+
+                <span>m.</span>
+
               </div>
 
               <h3>Contanos tu consulta.</h3>
 
+              <div className="demo-notice">
+
+                <strong>Proyecto conceptual</strong>
+
+                <p>
+                  Margen es un estudio ficticio.
+                  Utilizá información de ejemplo.
+                  No compartas datos fiscales,
+                  documentación ni información confidencial.
+                </p>
+
+              </div>
+
               <form onSubmit={enviarFormulario}>
-                <div className="formulario-fila">
-                  <div className="campo">
-                    <label htmlFor="nombre">Tu nombre *</label>
+
+                <div className="form-row">
+
+                  <div className="field">
+
+                    <label htmlFor="nombre">
+                      Nombre
+                    </label>
+
                     <input
                       id="nombre"
                       name="nombre"
                       type="text"
-                      placeholder="Nombre y apellido"
-                      autoComplete="name"
+                      placeholder="Nombre de ejemplo"
                       value={formulario.nombre}
                       onChange={actualizarCampo}
                       maxLength={100}
                       required
                     />
+
                   </div>
 
-                  <div className="campo">
-                    <label htmlFor="email">Email *</label>
+                  <div className="field">
+
+                    <label htmlFor="email">
+                      Correo electrónico
+                    </label>
+
                     <input
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="tu@email.com"
-                      autoComplete="email"
+                      placeholder="demo@example.com"
                       value={formulario.email}
                       onChange={actualizarCampo}
                       maxLength={150}
                       required
                     />
+
                   </div>
+
                 </div>
 
-                <div className="formulario-fila">
-                  <div className="campo">
-                    <label htmlFor="perfil">Tu perfil *</label>
-                    <select
-                      id="perfil"
-                      name="perfil"
-                      value={formulario.perfil}
-                      onChange={actualizarCampo}
-                      required
-                    >
-                      <option value="">Seleccionar</option>
-                      <option value="Monotributista">
-                        Monotributista
-                      </option>
-                      <option value="Profesional independiente">
-                        Profesional independiente
-                      </option>
-                      <option value="Emprendedor o comercio">
-                        Emprendedor o comercio
-                      </option>
-                      <option value="Empresa o PyME">
-                        Empresa o PyME
-                      </option>
-                    </select>
-                  </div>
+                <div className="field">
 
-                  <div className="campo">
-                    <label htmlFor="servicio">
-                      Servicio de interés
-                    </label>
-                    <select
-                      id="servicio"
-                      name="servicio"
-                      value={formulario.servicio}
-                      onChange={actualizarCampo}
-                    >
-                      {servicios.map((servicio) => (
-                        <option
-                          key={servicio.id}
-                          value={servicio.titulo}
-                        >
-                          {servicio.titulo}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <label htmlFor="perfil">
+                    Tu actividad
+                  </label>
+
+                  <select
+                    id="perfil"
+                    name="perfil"
+                    value={formulario.perfil}
+                    onChange={actualizarCampo}
+                    required
+                  >
+
+                    <option value="">
+                      Seleccioná tu actividad
+                    </option>
+
+                    {perfiles.map((perfil) => (
+
+                      <option key={perfil} value={perfil}>
+                        {perfil}
+                      </option>
+
+                    ))}
+
+                  </select>
+
                 </div>
 
-                <div className="campo">
-                  <label htmlFor="mensaje">Tu consulta *</label>
+                <div className="field">
+
+                  <label htmlFor="servicio">
+                    Servicio de interés
+                  </label>
+
+                  <select
+                    id="servicio"
+                    name="servicio"
+                    value={formulario.servicio}
+                    onChange={actualizarCampo}
+                    required
+                  >
+
+                    <option value="">
+                      Seleccioná un servicio
+                    </option>
+
+                    {servicios.map((servicio) => (
+
+                      <option
+                        key={servicio.id}
+                        value={servicio.titulo}
+                      >
+                        {servicio.titulo}
+                      </option>
+
+                    ))}
+
+                    <option value="Consulta general">
+                      Consulta general
+                    </option>
+
+                  </select>
+
+                </div>
+
+                <div className="field">
+
+                  <label htmlFor="mensaje">
+                    Tu consulta
+                  </label>
+
                   <textarea
                     id="mensaje"
                     name="mensaje"
-                    rows="4"
+                    rows={4}
+                    maxLength={2000}
                     placeholder="Contanos brevemente qué necesitás resolver..."
                     value={formulario.mensaje}
                     onChange={actualizarCampo}
-                    maxLength={2000}
                     required
                   />
+
                 </div>
 
                 <button
-                  className="formulario-submit"
                   type="submit"
+                  className="button submit-button"
                   disabled={enviando}
                 >
-                  {enviando ? "Enviando..." : "Enviar consulta"}
-                  <span aria-hidden="true">↗</span>
+
+                  {enviando
+                    ? "Enviando..."
+                    : "Enviar consulta de prueba"}
+
                 </button>
 
                 {estadoEnvio && (
+
                   <p
-                    className={`estado-envio ${estadoEnvio.tipo}`}
+                    className={`form-status ${estadoEnvio.tipo}`}
                     role="status"
                   >
                     {estadoEnvio.mensaje}
                   </p>
+
                 )}
 
-                <p className="formulario-legal">
-                  Demo funcional: las consultas se envían al
-                  responsable de esta demostración. No compartas
-                  claves fiscales ni información sensible.
+                <p className="form-note">
+                  Las consultas de prueba, cuando el envío
+                  está configurado, se dirigen al responsable
+                  de esta demostración.
                 </p>
+
               </form>
+
             </div>
+
           </div>
+
         </section>
+
       </main>
+
 
       {/* FOOTER */}
 
-      <footer className="footer footer-v2">
-  <div className="footer-main">
-    <div className="footer-identidad">
-      <a href="#inicio" className="footer-logo">
-        margen<span>.</span>
-      </a>
+      <footer className="footer">
 
-      <p>Estudio contable e impositivo</p>
+        <div className="container">
 
-      <span className="footer-descripcion">
-        Claridad para organizar.
-        <br />
-        Perspectiva para avanzar.
-      </span>
-    </div>
+          <div className="footer-main">
 
-    <nav className="footer-col" aria-label="Navegación del pie">
-      <span className="footer-col-titulo">EXPLORAR</span>
+            <div className="footer-identity">
 
-      <a href="#inicio">Inicio</a>
-      <a href="#enfoque">Nuestro enfoque</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#estudio">El estudio</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+              <a
+                href="#inicio"
+                className="footer-logo"
+              >
+                margen<span>.</span>
+              </a>
 
-    <div className="footer-col">
-      <span className="footer-col-titulo">
-        CANALES DE LA DEMO
-      </span>
+              <p>Estudio contable e impositivo</p>
 
-      {emailContacto && (
-        <a href={`mailto:${emailContacto}`}>
-          Email
-        </a>
-      )}
+              <small>
+                Contabilidad aplicada a tu actividad.
+              </small>
 
-      {whatsapp && (
+            </div>
+
+            <nav
+              className="footer-column"
+              aria-label="Navegación del pie"
+            >
+
+              <h3>Explorá</h3>
+
+              <a href="#servicios">Servicios</a>
+              <a href="#metodo">Cómo trabajamos</a>
+              <a href="#estudio">El estudio</a>
+              <a href="#preguntas">Preguntas frecuentes</a>
+
+            </nav>
+
+            <div className="footer-column">
+
+              <h3>Contacto</h3>
+
+              <a href="#contacto">Formulario de consulta</a>
+
+              {emailContacto && (
+
+                <a href={`mailto:${emailContacto}`}>
+                  Email
+                </a>
+
+              )}
+
+              {whatsappConfigurado && (
+
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+
+              )}
+
+              {instagramContacto && (
+
+                <a
+                  href={instagramContacto}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instagram
+                </a>
+
+              )}
+
+            </div>
+
+          </div>
+
+          <div className="footer-bottom">
+
+            <span>
+              © {new Date().getFullYear()} Margen.
+              Proyecto conceptual · Estudio ficticio.
+            </span>
+
+            <span>
+              Diseño y desarrollo por SR. Digital Studio.
+            </span>
+
+            <a href="#inicio">Volver al inicio</a>
+
+          </div>
+
+        </div>
+
+      </footer>
+
+
+      {/* CONTACTO FLOTANTE */}
+
+      {whatsappConfigurado && (
+
         <a
-          href={`https://wa.me/${whatsapp}?text=${mensajeWhatsapp}`}
+          className={`whatsapp-float ${
+            mostrarWhatsapp ? "visible" : ""
+          }`}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Contactar al desarrollador por WhatsApp"
+          aria-hidden={!mostrarWhatsapp}
+          tabIndex={mostrarWhatsapp ? 0 : -1}
         >
-          WhatsApp
+
+          <svg
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.244c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.991c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+</svg>
+
         </a>
+
       )}
 
-      {instagramContacto && (
-        <a
-          href={instagramContacto}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Instagram
-        </a>
-      )}
-
-      <a href="#contacto">Formulario de consulta</a>
     </div>
-  </div>
 
-  <div className="footer-bottom">
-    <span>Demo conceptual · Estudio ficticio</span>
-    <span>Diseño y desarrollo por SR. Digital Studio</span>
-    <a href="#inicio">Volver arriba ↑</a>
-  </div>
-</footer>
-
-      {whatsapp && (
-  <a
-    className={`whatsapp-flotante ${
-      mostrarWhatsapp ? "visible" : ""
-    }`}
-    href={`https://wa.me/${whatsapp}?text=${mensajeWhatsapp}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Hablemos por WhatsApp"
-    tabIndex={mostrarWhatsapp ? 0 : -1}
-  >
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20.4 11.6a8.4 8.4 0 0 1-12.3 7.5L3 20.5l1.3-5.1a8.4 8.4 0 1 1 16.1-3.8Z" />
-      <path d="M8.7 8.2c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.8 1.6c.1.2.1.4-.1.6l-.6.7c.7 1.1 1.6 1.9 2.8 2.5l.7-.8c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.3.6l-.2.8c-.3.8-1 1.1-1.8 1-3.5-.7-6.1-3.2-6.9-6.4-.1-.6 0-1 .3-1.2Z" />
-    </svg>
-
-    <span>Hablemos por WhatsApp</span>
-  </a>
-)}
-
-    </div>
   );
+
 }
